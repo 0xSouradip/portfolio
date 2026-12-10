@@ -1,92 +1,53 @@
-/* ==========================================================================
-   Souradip Ghosh - Portfolio Interactions (scripts.js)
-   ========================================================================== */
+// Mobile nav toggle
+const toggle = document.querySelector('.nav-toggle');
+const links = document.getElementById('nav-links');
+toggle.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open);
+});
+links.addEventListener('click', (e) => {
+  if (e.target.closest('a')) {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+});
 
-document.addEventListener('DOMContentLoaded', () => {
-  // Smooth scroll for nav links and internal anchors
-  const anchors = document.querySelectorAll('a[href^="#"]');
+// Footbridge demo: each step yields 4.5–6.8 J (figures from Har Kadam Bijli Ka model)
+const NS = 'http://www.w3.org/2000/svg';
+const steps = document.getElementById('steps');
+const load = document.getElementById('load');
+const lampGlow = document.getElementById('lamp-glow');
+const joulesEl = document.getElementById('joules');
+const countEl = document.getElementById('count');
+const LAMP_FULL_J = 100; // energy at which the lamp is fully lit
+let joules = 0, count = 0;
 
-  anchors.forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#' || targetId === '#top') {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
+document.getElementById('step-btn').addEventListener('click', () => {
+  const x = 60 + Math.random() * 340; // along the deck (x 20–440)
+  const foot = document.createElementNS(NS, 'ellipse');
+  foot.setAttribute('class', 'foot');
+  foot.setAttribute('cx', x);
+  foot.setAttribute('cy', 146);
+  foot.setAttribute('rx', 9);
+  foot.setAttribute('ry', 5);
+  steps.appendChild(foot);
+  setTimeout(() => foot.remove(), 1200);
 
-      const targetEl = document.querySelector(targetId);
-      if (targetEl) {
-        e.preventDefault();
-        const navHeight = 60;
-        const targetPos = targetEl.getBoundingClientRect().top + window.pageYOffset - navHeight;
-        window.scrollTo({
-          top: targetPos,
-          behavior: 'smooth'
-        });
-      }
-    });
-  });
+  // cable from deck down, along the ground, up the lamp post
+  load.setAttribute('d', `M${x} 162V285H540V120H506`);
+  const len = load.getTotalLength();
+  load.style.transition = 'none';
+  load.style.strokeDasharray = len;
+  load.style.strokeDashoffset = len;
+  load.getBoundingClientRect(); // force reflow so the draw restarts
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    load.style.transition = 'stroke-dashoffset .7s ease-out';
+  }
+  load.style.strokeDashoffset = 0;
 
-  // Reveal animation trigger for scroll items
-  const observerOptions = {
-    root: null,
-    rootMargin: '0px 0px -40px 0px',
-    threshold: 0.1
-  };
-
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('reveal');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
-
-  const elementsToReveal = document.querySelectorAll(
-    '.skill-card, .path-list article, .about-lead, .about-details p, .project-card, .compact-project-card, .channel-card'
-  );
-  
-  elementsToReveal.forEach(el => {
-    revealObserver.observe(el);
-  });
-
-  // Active navigation tracking on scroll
-  const sections = document.querySelectorAll('section[id], header[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-
-  window.addEventListener('scroll', () => {
-    let currentId = '';
-    const scrollY = window.pageYOffset;
-
-    sections.forEach(section => {
-      const sectionHeight = section.offsetHeight;
-      const sectionTop = section.offsetTop - 120;
-      if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-        currentId = section.getAttribute('id');
-      }
-    });
-
-    navLinks.forEach(link => {
-      const href = link.getAttribute('href').replace('#', '');
-      if (href === currentId) {
-        link.style.color = 'var(--lime)';
-      } else {
-        link.style.color = '';
-      }
-    });
-  }, { passive: true });
-
-  // Subtle interactive card highlight on mouse move
-  const cards = document.querySelectorAll('.project-card, .compact-project-card, .channel-card');
-  cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-    });
-  });
+  joules += 4.5 + Math.random() * 2.3;
+  count += 1;
+  joulesEl.textContent = joules.toFixed(1);
+  countEl.textContent = count;
+  lampGlow.style.opacity = Math.min(joules / LAMP_FULL_J, 1);
 });
