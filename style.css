@@ -21,6 +21,8 @@
   --display: "Playfair Display", Georgia, serif;
   --sans: "Manrope", sans-serif;
   --mono: "DM Mono", monospace;
+  --gutter: max(32px, calc(50vw - 620px));
+  --nav-h: 88px;
 }
 
 * {
@@ -31,7 +33,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 60px;
+  scroll-padding-top: 76px;
   background: var(--ink);
 }
 
@@ -42,7 +44,6 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   margin: 0;
-  overflow-x: hidden;
 }
 
 /* Subtle organic grain overlay */
@@ -81,7 +82,7 @@ button, a {
   left: 14px;
   transform: translateY(-160%);
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 500;
   border-radius: 4px;
 }
@@ -95,18 +96,18 @@ button, a {
    -------------------------------------------------------------------------- */
 .site-nav {
   z-index: 100;
-  width: min(100% - 64px, 1240px);
   color: var(--paper);
+  background: rgba(13, 23, 20, 0.96);
   border-bottom: 1px solid var(--line-dark);
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 32px;
-  padding: 24px 0;
+  padding: 18px var(--gutter);
   display: grid;
-  position: absolute;
+  position: fixed;
   top: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
 }
 
 .wordmark {
@@ -123,12 +124,20 @@ button, a {
   color: var(--lime);
 }
 
+.nav-menu {
+  display: contents;
+}
+
+.nav-toggle {
+  display: none;
+}
+
 .nav-links {
   font-family: var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   gap: 32px;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   display: flex;
   justify-content: center;
 }
@@ -196,7 +205,7 @@ button, a {
   align-items: center;
   gap: 8px;
   padding: 10px 18px;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 500;
   border-radius: 4px;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -215,13 +224,13 @@ button, a {
    Hero Section
    -------------------------------------------------------------------------- */
 .hero {
-  min-height: 840px;
+  min-height: min(840px, 100svh);
   color: var(--paper);
   background: var(--ink);
   grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
   align-items: center;
   gap: 60px;
-  padding: 170px max(32px, calc(50vw - 620px)) 110px;
+  padding: 170px var(--gutter) 110px;
   display: grid;
   position: relative;
   overflow: hidden;
@@ -250,7 +259,7 @@ button, a {
   text-transform: uppercase;
   align-items: center;
   gap: 12px;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   display: flex;
   margin-bottom: 24px;
 }
@@ -361,7 +370,7 @@ button, a {
 .social-label {
   font-family: var(--mono);
   text-transform: uppercase;
-  font-size: 0.65rem;
+  font-size: 0.78rem;
   letter-spacing: 0.1em;
   color: var(--mist);
 }
@@ -381,7 +390,7 @@ button, a {
   border: 1px solid var(--line-dark);
   color: var(--paper);
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   padding: 6px 14px;
   border-radius: 30px;
   transition: all 0.2s ease;
@@ -398,7 +407,7 @@ button, a {
 /* Hero Center Profile Photo & Orbit Graphic */
 .hero-mark {
   aspect-ratio: 1 / 1;
-  width: 440px;
+  width: min(440px, 80vw);
   max-width: 100%;
   justify-content: center;
   align-items: center;
@@ -488,7 +497,7 @@ button, a {
   flex-direction: column;
   gap: 5px;
   padding: 14px 18px;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   border-radius: 2px;
   display: flex;
   position: absolute;
@@ -508,7 +517,7 @@ button, a {
   writing-mode: vertical-rl;
   align-items: center;
   gap: 10px;
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   display: flex;
   position: absolute;
   bottom: 40px;
@@ -531,7 +540,7 @@ button, a {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   gap: 14px;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   display: flex;
   font-weight: 500;
 }
@@ -688,7 +697,7 @@ button, a {
   align-items: center;
   gap: 10px;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--lime);
@@ -716,7 +725,7 @@ button, a {
   align-items: center;
   gap: 8px;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--mist);
   transition: all 0.2s ease;
 }
@@ -755,7 +764,7 @@ button, a {
 /* Architecture Highlights */
 .project-highlights {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 18px;
   margin-bottom: 32px;
   padding: 24px;
@@ -793,7 +802,7 @@ button, a {
 
 .tag {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   padding: 6px 14px;
   background: rgba(243, 239, 230, 0.06);
   border: 1px solid var(--line-dark);
@@ -820,7 +829,7 @@ button, a {
   color: var(--lime);
   border: 1px solid rgba(211, 237, 115, 0.4);
   font-family: var(--mono);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.05em;
   padding: 12px 24px;
@@ -876,7 +885,7 @@ button, a {
 
 .compact-category {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--mist);
@@ -916,7 +925,7 @@ button, a {
 
 .compact-tags span {
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.78rem;
   padding: 4px 10px;
   background: rgba(243, 239, 230, 0.05);
   border: 1px solid var(--line-dark);
@@ -993,7 +1002,7 @@ button, a {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #2d5848;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 600;
   margin-bottom: 8px;
 }
@@ -1084,7 +1093,7 @@ button, a {
   display: flex;
   align-items: center;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   letter-spacing: 0.08em;
 }
 
@@ -1118,14 +1127,14 @@ button, a {
 .contact-section {
   color: var(--paper);
   background: #14221d;
-  padding: 130px max(32px, calc(50vw - 620px));
+  padding: 130px var(--gutter);
   position: relative;
   overflow: hidden;
 }
 
 .contact-wrapper {
   display: grid;
-  grid-template-columns: 1fr 280px;
+  grid-template-columns: minmax(0, 1fr) 280px;
   gap: 64px;
   align-items: center;
 }
@@ -1210,7 +1219,7 @@ button, a {
 
 .channel-handle {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--lime);
   margin-bottom: 4px;
 }
@@ -1305,7 +1314,7 @@ footer {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   padding: 32px max(32px, calc(50vw - 620px));
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   display: grid;
   border-top: 1px solid var(--line-dark);
 }
@@ -1324,7 +1333,7 @@ footer {
 .footer-tagline {
   color: #647b70;
   text-transform: uppercase;
-  font-size: 0.65rem;
+  font-size: 0.78rem;
 }
 
 .footer-links {
@@ -1388,7 +1397,7 @@ footer {
    -------------------------------------------------------------------------- */
 @media (max-width: 1040px) {
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: auto;
     padding-top: 160px;
     gap: 50px;
@@ -1413,10 +1422,10 @@ footer {
     grid-column: 2;
   }
   .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .contact-wrapper {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 50px;
   }
   .contact-cta-wrapper {
@@ -1427,14 +1436,71 @@ footer {
 @media (max-width: 768px) {
   .site-nav {
     grid-template-columns: 1fr auto;
-    width: calc(100% - 40px);
-    padding: 18px 0;
+    padding: 12px var(--gutter);
   }
-  .nav-links {
+  :root { --gutter: 20px; }
+  .nav-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-dark);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--paper);
+    cursor: pointer;
+  }
+  .nav-toggle-bars,
+  .nav-toggle-bars::before,
+  .nav-toggle-bars::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .nav-toggle-bars { position: relative; }
+  .nav-toggle-bars::before, .nav-toggle-bars::after { content: ""; position: absolute; left: 0; }
+  .nav-toggle-bars::before { top: -6px; }
+  .nav-toggle-bars::after { top: 6px; }
+  .site-nav.open .nav-toggle-bars { background: transparent; }
+  .site-nav.open .nav-toggle-bars::before { transform: translateY(6px) rotate(45deg); }
+  .site-nav.open .nav-toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
+  .nav-menu {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--ink);
+    border-bottom: 1px solid var(--line-dark);
+    padding: 4px var(--gutter) 24px;
+    max-height: calc(100svh - var(--nav-h));
+    overflow-y: auto;
   }
+  .site-nav.open .nav-menu { display: flex; }
+  .nav-links {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+    font-size: 0.88rem;
+  }
+  .nav-links a {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .nav-links a::after { display: none; }
+  .nav-actions {
+    justify-self: start;
+    margin-top: 20px;
+    gap: 12px;
+  }
+  .nav-icon-link { width: 44px; height: 44px; }
+  .nav-cta { padding: 13px 20px; }
   .hero {
-    padding: 130px 20px 80px;
+    padding: 120px var(--gutter) 72px;
   }
   .hero h1 {
     font-size: clamp(2.8rem, 13vw, 4.4rem);
@@ -1463,8 +1529,9 @@ footer {
     display: none;
   }
   .about-section, .path-section, .skills-section, .projects-section, .contact-section {
-    grid-template-columns: 1fr;
-    padding: 80px 20px;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    padding: 72px var(--gutter);
   }
   .about-lead, .about-details, .skills-heading, .skills-grid, .path-heading, .path-list {
     grid-column: 1;
@@ -1473,14 +1540,24 @@ footer {
     padding: 26px 20px;
   }
   .project-highlights {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 16px;
   }
   .compact-projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .skills-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .skills-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .skill-card {
+    min-height: 0;
+    gap: 28px;
+    padding: 24px;
   }
   .contact-orbit {
     width: 180px;
@@ -1491,7 +1568,7 @@ footer {
     justify-content: center;
   }
   footer {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     padding: 28px 20px;
   }
@@ -1502,6 +1579,43 @@ footer {
   .footer-copy {
     justify-self: start;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Type, touch and small-phone refinements
+   -------------------------------------------------------------------------- */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.channel-info { min-width: 0; }
+.channel-handle, .channel-desc, .contact-subtext { overflow-wrap: anywhere; }
+
+@media (hover: none) {
+  .project-card:hover, .compact-project-card:hover, .channel-card:hover,
+  .skill-card:hover, .nav-icon-link:hover, .social-pill:hover {
+    transform: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .social-pill, .project-action-btn, .compact-link { min-height: 44px; }
+  .compact-link { min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .footer-links a { padding: 10px 0; display: inline-block; }
+  .text-link { padding: 12px 0; display: inline-block; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .hero { padding-top: 104px; }
+  .hero h1 { font-size: clamp(2.5rem, 12.5vw, 3.2rem); }
+  .hero-actions .primary-button { width: 100%; justify-content: center; }
+  .hero-mark { width: min(300px, 84vw); }
+  .project-card { padding: 22px 16px; }
+  .project-title { font-size: 1.55rem; }
+  .project-header { flex-wrap: wrap; gap: 10px; }
+  .channel-card { grid-template-columns: 40px minmax(0, 1fr) auto; padding: 16px; gap: 12px; }
+  .contact-section { padding-top: 72px; padding-bottom: 72px; }
+  .contact-copy h2 { font-size: clamp(2.4rem, 11vw, 3rem); }
+  .section-label { margin-bottom: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

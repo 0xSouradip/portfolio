@@ -18,7 +18,11 @@ const navLinks = document.querySelectorAll('.nav-links a');
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach(({ target, isIntersecting }) => {
     if (!isIntersecting) return;
-    navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${target.id}`));
+    navLinks.forEach((a) => {
+      const on = a.getAttribute('href') === `#${target.id}`;
+      a.classList.toggle('active', on);
+      on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    });
   });
 }, { rootMargin: '-35% 0px -60% 0px' });
 
@@ -39,3 +43,18 @@ if (matchMedia('(hover: hover)').matches) {
     });
   });
 }
+
+// Mobile menu
+const nav = document.querySelector('.site-nav');
+const toggle = nav.querySelector('.nav-toggle');
+const setMenu = (open) => {
+  nav.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', open);
+  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+};
+toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.querySelector('.nav-menu').addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); }
+});
+matchMedia('(min-width: 769px)').addEventListener('change', () => setMenu(false));
